@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VILLAGE 623">  
+<meta charset="UTF-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#183f35">
+<title>VILLAGE 623</title>
+<style>
+:root {
+  --green: #183f35;
+  --gold: #d6b66b;
+  --cream: #f7f4eb;
+  --white: #ffffff;
+  --muted: #64746d;
+}
+* { box-sizing: border-box; }
+[hidden]{display:none!important}.role-check{width:auto!important;margin-right:8px}.role-form label{display:block;margin:8px 0}
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--green);
+  font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+}
+header {
+  background: var(--green);
+  color: white;
+  padding: 30px 18px;
+  text-align: center;
+}
+.logo {
+  font-size: 46px;
+  margin-bottom: 8px;
+}
+header h1 {
+  margin: 0;
+  font-size: 34px;
+  letter-spacing: 3px;
+}
+header h1 span { color: var(--gold); }
+header p {
+  font-size: 14px;
+  color: #e8dfc6;
+}
+.version {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  font-size: 11px;
+}
+main {
+  max-width: 780px;
+  margin: auto;
+  padding: 18px 16px 100px;
+}
+.notice {
+  background: #fff1cf;
+  border-radius: 12px;
+  padding: 13px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.screen { display: none; }
+.screen.active { display: block; }
+h2 { margin-top: 8px; }
+.subtitle {
+  color: var(--muted);
+  line-height: 1.5;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.tile, .card {
+  background: white;
+  border: 1px solid #e2e7df;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 4px 12px #183f3509;
+}
+.tile {
+  cursor: pointer;
+  text-align: left;
+  color: var(--green);
+  min-height: 145px;
+}
+.tile .emoji {
+  display: block;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+.tile strong {
+  display: block;
+  font-size: 17px;
+  margin-bottom: 6px;
+}
+.tile small {
+  color: var(--muted);
+  line-height: 1.4;
+}
+.card {
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+.card h3 { margin: 0 0 8px; }
+button {
+  font: inherit;
+  cursor: pointer;
+}
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 13px 16px;
+  background: var(--green);
+  color: white;
+  font-weight: 600;
+  margin: 5px 4px 5px 0;
+}
+.btn.secondary {
+  background: #e5ece6;
+  color: var(--green);
+}
+.btn.danger {
+  background: #a64040;
+  color: white;
+}
+.btn.full { width: 100%; }
+label {
+  display: block;
+  font-weight: 600;
+  margin-top: 14px;
+  margin-bottom: 6px;
+}
+select, input, textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #cdd7ce;
+  border-radius: 10px;
+  background: white;
+  color: var(--green);
+  font-size: 16px;
+}
+.status {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: bold;
+  background: #e5ece6;
+}
+.pending { background: #fff0c9; color: #805900; }
+.accepted { background: #d9f0df; color: #17683a; }
+.completed { background: #dbe9f8; color: #225488; }
+.cancelled { background: #f5dddd; color: #933333; }
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.stat {
+  background: white;
+  border-radius: 14px;
+  padding: 16px 5px;
+  text-align: center;
+}
+.stat strong {
+  display: block;
+  font-size: 27px;
+}
+.stat small { color: var(--muted); }
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--green);
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+footer button {
+  background: var(--gold);
+  color: var(--green);
+  border: none;
+  border-radius: 12px;
+  padding: 13px;
+  width: 100%;
+  max-width: 500px;
+  font-weight: bold;
+}
+.empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+}
+.time-grid { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:8px; }
+.time-grid select { min-width:0; padding:12px 6px; }
+#duration { margin-top:14px; color:var(--muted); }
+
+textarea {font:inherit; resize:vertical; min-height:100px;}
+.notes {background:var(--cream); padding:12px; border-radius:10px; margin:10px 0; white-space:pre-wrap; overflow-wrap:anywhere;}
+.cal-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;}
+.cal-day {min-width:0;min-height:65px;border:1px solid #dce5dc;border-radius:8px;background:white;color:var(--green);padding:5px 2px;}
+.cal-day[aria-pressed=true] {outline:2px solid var(--green);background:#e5ece6;}
+.cal-dots {display:flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-top:5px;}
+.dot {width:9px;height:9px;border-radius:50%;display:inline-block;}
+.dot.pending {background:#d6a52d}.dot.accepted {background:#26834e}.dot.completed {background:#3579c8}.dot.cancelled {background:#b34242}
+.cal-nav {display:flex;align-items:center;justify-content:space-between;gap:5px;text-align:center;}
+.cal-nav .btn {padding:10px;}
+.cal-weekday {text-align:center;font-size:12px;}
+.legend {margin:12px 0;font-size:14px;}
+.legend summary {cursor:pointer;font-weight:bold;padding:8px;}
+
+/* Accessibility edition */
+.btn, footer button {min-height:48px;font-size:17px;}
+select,input,textarea {min-height:50px;font-size:18px;}
+button:focus-visible,select:focus-visible,input:focus-visible {outline:3px solid #926500;outline-offset:2px;}
+.status {font-size:15px;padding:6px 12px;}
+.status.pending,.dot.pending {background:#d6a52d;color:#241a00;}
+.status.accepted,.dot.accepted {background:#26834e;color:white;}
+.status.completed,.dot.completed {background:#3579c8;color:#081c33;}
+.status.cancelled,.dot.cancelled {background:#b34242;color:white;}
+.dot {width:12px;height:12px;}
+#calendar {--cal:#183f35;--accent:#d6b66b;--pale:#e5ece6;}
+#calendar.mine {--cal:#234a99;--accent:#d8dfe9;--pale:#e9effb;}
+#calendar h2,#calendarDetailsHeading {color:var(--cal);}
+.cal-banner {background:var(--cal);color:white;border:3px solid var(--accent);border-radius:14px;padding:16px;text-align:center;margin:14px 0;}
+#scopeTitle {font-size:23px;font-weight:bold;}
+#selectedDateLabel {font-size:22px;font-weight:bold;margin:10px 0 0;}
+.cal-nav {display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+#calendarHeading {grid-column:1/-1;grid-row:1;font-size:20px;}
+.cal-nav .btn,#returnToday,#backDashboard {background:var(--cal);color:white;margin:4px 0;}
+.cal-day {font-size:18px;font-weight:600;min-height:64px;color:var(--cal);}
+.cal-day[aria-pressed=true] {outline:3px solid var(--cal);outline-offset:-3px;background:var(--pale);}
+.cal-weekday {font-size:13px;font-weight:bold;}
+.legend summary {min-height:48px;font-size:17px;}
+.date-step {display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.date-step .btn {margin:4px 0;}
+[hidden] {display:none!important;}
+[hidden] { display: none !important; }
+#message { background: #fff2ce; border-radius: 12px; padding: 12px; overflow-wrap: anywhere; }
+#inviteResult { overflow-wrap: anywhere; }
+footer .help-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: 76px;
+  text-decoration: none;
+}
+footer .help-link:focus-visible { outline: 3px solid #d6b66b; outline-offset: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🏡</div>
+  <h1>VILLAGE <span>623</span></h1>
+  <p>It takes a village to raise a child.</p>
+  <span class="version">V0.3.0 · FAMILY BETA</span>
+</header>
+
+<main>
+
+
+<section id="account" class="screen active">
+  <h2>Welcome to VILLAGE 623</h2>
+  <form class="card" id="accountForm">
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="email" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="btn" value="signin">Sign In</button>
+    <button class="btn secondary" value="signup">Create Account</button>
+    <button class="btn secondary" type="button" id="resetPassword">Reset Password</button>
+  </form>
+</section>
+<section id="villageSetup" class="screen">
+  <h2>Your Villages</h2>
+  <form class="card" id="villageForm">
+    <label for="displayName">Your Name</label>
+    <input id="displayName" maxlength="60" required>
+    <label for="villageName">Village Name</label>
+    <input id="villageName" maxlength="80">
+    <button class="btn" value="create">Create a Village</button>
+    <label for="inviteCode">Invitation Code</label>
+    <input id="inviteCode" autocomplete="off" maxlength="36">
+    <button class="btn secondary" value="join">Join a Village</button>
+  </form>
+</section>
+<div id="accountBar" hidden style="margin-bottom:16px">
+  <label for="villagePicker">Current Village</label>
+  <select id="villagePicker"></select>
+  <button class="btn secondary" onclick="show('villageSetup')">Create or Join</button>
+  <button class="btn secondary" onclick="refreshVillage()">Refresh</button>
+  <button class="btn secondary" onclick="signOut()">Sign Out</button>
+</div>
+<p id="message" role="status" aria-live="polite" hidden></p>
+<section id="home" class="screen">
+  <h2>Welcome to Your Village</h2>
+  <p class="subtitle">
+    Connected families. Trusted support.
+    Stronger communities.
+  </p>
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="memberCount">0</strong>
+      <small>Members</small>
+    </div>
+    <div class="stat">
+      <strong id="pendingCount">0</strong>
+      <small>Open Requests</small>
+    </div>
+    <div class="stat">
+      <strong id="acceptedCount">0</strong>
+      <small>Confirmed</small>
+    </div>
+  </div>
+
+  <div class="grid">
+    <button id="parentTile" class="tile" onclick="show('parent')">
+      <span class="emoji">👨‍👩‍👧</span>
+      <strong>Parent Dashboard</strong>
+      <small>Manage family requests</small>
+    </button>
+
+    <button id="helperTile" class="tile" onclick="show('helper')">
+      <span class="emoji">🤝</span>
+      <strong>Helper Dashboard</strong>
+      <small>Help your village</small>
+    </button>
+
+    <button class="tile" onclick="show('village')">
+      <span class="emoji">🏘️</span>
+      <strong>My Village</strong>
+      <small>Meet your trusted network</small>
+    </button>
+
+    <button id="requestTile" class="tile" onclick="show('request')">
+      <span class="emoji">🙋</span>
+      <strong>Request Help</strong>
+      <small>Childcare or transportation</small>
+    </button>
+
+    <button class="tile" onclick="openCalendar(permissions.guardian?'parent':'helper')">
+      <span class="emoji">📅</span>
+      <strong>Village Calendar</strong>
+      <small>View scheduled support</small>
+    </button>
+
+    <button class="tile" onclick="show('about')">
+      <span class="emoji">❤️</span>
+      <strong>Our Mission</strong>
+      <small>Learn about VILLAGE 623</small>
+    </button>
+  </div>
+</section>
+
+<section id="parent" class="screen">
+  <h2>👨‍👩‍👧 Parent Dashboard</h2>
+  <p class="subtitle">Manage your family's support requests.</p>
+  <button class="btn full" onclick="show('request')">
+    + Create New Request
+  </button>
+  <button class="btn secondary" onclick="openCalendar('parent')">📅 My Calendar</button>
+  <h3>My Requests</h3>
+  <div id="parentRequests"></div>
+</section>
+
+<section id="helper" class="screen">
+  <h2>🤝 Helper Dashboard</h2>
+  <p class="subtitle">
+    See how you can help another family.
+  </p>
+  <button class="btn secondary" onclick="openCalendar('helper')">📅 My Calendar</button>
+  <h3>Village Requests</h3>
+  <div id="helperRequests"></div>
+</section>
+
+<section id="village" class="screen">
+  <h2>🏘️ My Village</h2>
+  <div id="members"></div>
+  <form class="card" id="inviteForm" hidden>
+    <h3>Invite Someone You Trust</h3>
+    <label for="inviteEmail">Their Email</label>
+    <input id="inviteEmail" type="email" required>
+    <fieldset class="role-form"><legend>Approved permissions</legend>
+    <label id="inviteAdminLabel"><input id="inviteAdmin" class="role-check" type="checkbox"> Administrator</label>
+    <label><input id="inviteGuardian" class="role-check" type="checkbox"> Parent / Legal Guardian</label>
+    <label><input id="inviteHelper" class="role-check" type="checkbox" checked> Trusted Helper</label></fieldset>
+    <small>Guardian permission is separate from administrator access. Only grant it to an authorized parent or legal guardian.</small>
+    <button class="btn">Create Invitation Code</button>
+    <p id="inviteResult" aria-live="polite"></p>
+  </form>
+  <div id="childManagement" hidden><form id="childForm" class="card"><h3>Children I Am Authorized to Represent</h3>
+  <label for="childName">First name or nickname</label><input id="childName" maxlength="60" required>
+  <label><input id="childAttestation" class="role-check" type="checkbox" required> I confirm I am this child's parent or legal guardian and authorized to add this profile.</label>
+  <button class="btn" type="submit">Add Child</button></form><div id="childProfiles"></div></div>
+</section>
+
+<section id="request" class="screen">
+  <h2>🙋 Request Help</h2>
+  <div class="card">
+    <form id="requestForm">
+      <label for="requestType">Type of Help</label>
+      <select id="requestType">
+        <option>Childcare</option>
+        <option>School Pickup</option>
+        <option>School Drop-off</option>
+        <option>Activity Transportation</option>
+        <option>Other Family Support</option>
+      </select>
+
+      <label for="child">Child You Are Authorized to Represent</label>
+      <select id="child" required><option value="">Choose a child</option></select>
+      <button type="button" class="btn secondary" onclick="show('village')">Manage My Child Profiles</button>
+
+      <label for="requestDate">Date</label>
+      <input id="requestDate" type="date" required>
+      <div id="requestDateLabel" aria-live="polite" style="font-size:20px;font-weight:bold;margin:8px 0"></div>
+      <div class="date-step"><button type="button" class="btn secondary" onclick="stepRequestDate(-1)">Previous Day</button><button type="button" class="btn secondary" onclick="stepRequestDate(1)">Next Day</button></div>
+      <button type="button" class="btn secondary full" onclick="setRequestDate(localDate())">Today</button>
+
+      <label for="startHour">Start Time</label>
+      <div class="time-grid">
+        <select id="startHour" aria-label="Start hour" required></select>
+        <select id="startMinute" aria-label="Start minute" required></select>
+        <select id="startPeriod" aria-label="Start AM or PM"><option>AM</option><option selected>PM</option></select>
+      </div>
+
+      <label for="endHour">End Time</label>
+      <div class="time-grid">
+        <select id="endHour" aria-label="End hour" required></select>
+        <select id="endMinute" aria-label="End minute" required></select>
+        <select id="endPeriod" aria-label="End AM or PM"><option>AM</option><option selected>PM</option></select>
+      </div>
+
+      <p id="duration" role="status" aria-live="polite"></p>
+      <label for="location">Pickup or Care Location</label>
+      <input id="location" maxlength="250" required>
+      <label for="savedLocation">Saved Schools and Destinations</label>
+      <select id="savedLocation"><option value="">Choose a saved location</option></select>
+      <label><input id="saveLocation" type="checkbox" style="width:auto"> Save this location</label>
+
+      <label for="requestNotes">Additional Information (Optional)</label>
+      <textarea id="requestNotes" maxlength="1000" placeholder="Why do you need help? Share any useful details with your village."></textarea>
+      <small>The assigned helper can see the child’s name, location, and notes after accepting.</small>
+      <br><br>
+      <button class="btn full" type="submit">
+        Send Request
+      </button>
+    </form>
+  </div>
+</section>
+
+<section id="calendar" class="screen">
+  <h2>📅 Village Calendar</h2>
+  <p class="subtitle">
+    View village requests, including pending and cancelled requests.
+  </p>
+  <label for="calendarScope">Schedule</label>
+  <select id="calendarScope" onchange="renderCalendar()"><option value="village">Village Schedule</option><option value="mine">My Schedule</option></select>
+  <label for="calendarView">Calendar View</label>
+  <select id="calendarView" onchange="renderCalendar()"><option value="month">Monthly</option><option value="week">Weekly</option><option value="day">Daily</option></select>
+  <p id="calendarRole" class="subtitle"></p>
+  <div class="cal-banner"><div id="scopeTitle"></div><div id="selectedDateLabel" aria-live="polite"></div></div>
+  <button id="backDashboard" class="btn full" onclick="show(calendarRole)">← Back to Dashboard</button>
+  <div class="cal-nav"><button id="prevPeriod" class="btn" onclick="moveCalendar(-1)">Previous Month</button><strong id="calendarHeading"></strong><button id="nextPeriod" class="btn" onclick="moveCalendar(1)">Next Month</button></div>
+  <button id="returnToday" class="btn full" onclick="selectCalendarDate(localDate())">Return to Today</button>
+  <div id="calendarGrid" class="cal-grid"></div>
+  <details class="legend"><summary>Color Legend Meaning</summary>
+    <p><span class="dot pending"></span> Pending — Family still needs help</p>
+    <p><span class="dot accepted"></span> Accepted — Helper confirmed</p>
+    <p><span class="dot completed"></span> Completed — Help successfully provided</p>
+    <p><span class="dot cancelled"></span> Cancelled — Help no longer needed</p>
+  </details>
+  <h3 id="calendarDetailsHeading"></h3>
+  <div id="calendarList"></div>
+</section>
+
+<section id="about" class="screen">
+  <h2>❤️ Our Mission</h2>
+  <div class="card">
+    <h3>It takes a village to raise a child.</h3>
+    <p>VILLAGE 623 is designed to help trusted families
+    support one another through everyday parenting
+    responsibilities.</p>
+    <p>Our vision is a private, connected community
+    built around trust, communication, accountability
+    and the well-being of children.</p>
+  </div>
+  <div class="card">
+    <h3>Coming in Future Versions</h3>
+    <p>🔔 Private notifications</p>
+    <p>🔄 Backup helpers and handoffs</p>
+    <p>📆 Recurring requests</p>
+    <p>💬 Private village messaging</p>
+    <p>Child care profiles and allergy alerts</p>
+    <p>📍 Consent-based trip location sharing</p>
+  </div>
+  <div class="card">
+    <strong>PROJECT 623 · PROJECT #17</strong>
+    <p>VILLAGE 623 — Family Accessibility Edition</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <a class="btn secondary help-link" href="mailto:projectheart623@yahoo.com?subject=VILLAGE%20623%20Help">Help</a>
+  <button onclick="show('home')">🏠 Home Menu</button>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+const db = window.supabase?.createClient(
+  "https://calxepcbrigjygalszpo.supabase.co",
+  "sb_publishable_LLij7_yI3uj4SOSje9V-JQ_H7y22K89",
+  {auth: {storageKey: "village-623-auth"}}
+);
+const el = id => document.getElementById(id);
+let members = [];
+let requests = [];
+let villages = [];
+let villageId = null;
+let signedIn = false;
+let sessionUserId = null;
+let owner = false;
+let permissions={admin:false,guardian:false,helper:false};
+let children=[];
+let revision = 0;
+let recovery = false;
+
+function message(text) {
+  el("message").textContent = text;
+  el("message").hidden = !text;
+}
+async function rpc(action, input = {}) {
+  const {data, error} = await db.rpc("village_623", {action, input});
+  if (error) throw error;
+  return data;
+}
+async function perform(button, task) {
+  if (button) button.disabled = true;
+  message("");
+  try { await task(); }
+  catch (error) { message(error.message || "Something went wrong. Please try again."); }
+  finally { if (button) button.disabled = false; }
+}
+function clearVillage() {
+  requests = [];
+  members = [];
+  owner=false; permissions={admin:false,guardian:false,helper:false}; children=[];
+  el("inviteResult").textContent="";
+  for(const id of ["requestForm","inviteForm","childForm"]) el(id).reset();
+  el("child").replaceChildren(new Option("Choose a child",""));
+  el("savedLocation").replaceChildren(new Option("Choose a saved location", ""));
+  updateDuration();
+}
+async function refreshVillage(id = villageId, goHome = false) {
+  if (!id || !signedIn) return;
+  const current = ++revision;
+  if (id !== villageId) {
+    villageId = id;
+    clearVillage();
+    render();
+  }
+  try {
+    const data = await rpc("load", {village: id});
+    if (revision !== current || !signedIn) return;
+    ({members, requests, owner} = data);
+    permissions=data.permissions||{admin:false,guardian:false,helper:false}; children=data.children||[];
+    const selectedChild=el("child").value;
+    el("child").replaceChildren(new Option("Choose a child",""),...children.map(c=>new Option(c.name,c.id)));
+    if(children.some(c=>c.id===selectedChild)) el("child").value=selectedChild;
+    el("savedLocation").replaceChildren(new Option("Choose a saved location", ""),
+      ...data.locations.map(location => new Option(location, location)));
+    const activeScreen=document.querySelector(".screen.active")?.id;
+    if(goHome||(["parent","request"].includes(activeScreen)&&!permissions.guardian)||(activeScreen==="helper"&&!permissions.helper)) show("home"); else render();
+  } catch(error) {if(revision===current&&signedIn){clearVillage();show("home");message(error.message);}}
+}
+async function loadAccount(preferred) {
+  const current = ++revision;
+  const data = await rpc("list");
+  if (current !== revision || !signedIn) return;
+  villages = data;
+  el("villagePicker").replaceChildren(...villages.map(v => new Option(v.name, v.id)));
+  const selected = villages.find(v => v.id === preferred) || villages[0];
+  el("accountBar").hidden = !selected;
+  if (!selected) { show("villageSetup"); return; }
+  el("villagePicker").value = selected.id;
+  await refreshVillage(selected.id, true);
+}
+function syncSession(session) {
+  const nextUserId = session?.user?.id || null;
+  const active = Boolean(nextUserId);
+  if (active && signedIn && nextUserId === sessionUserId) return;
+  sessionUserId = nextUserId;
+  signedIn = active;
+  ++revision;
+  villageId = null;
+  villages = [];
+  el("villagePicker").replaceChildren();
+  el("villageForm").reset();
+  clearVillage();
+  el("accountBar").hidden = true;
+  show(active ? "villageSetup" : "account");
+  if (active && !recovery) perform(null, () => loadAccount());
+}
+async function signOut() {
+  await perform(null, async () => {
+    const {error} = await db.auth.signOut({scope:"local"});
+    if (error) throw error;
+    recovery = false;
+    syncSession(null);
+  });
+}
+el("accountForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const action = event.submitter.value;
+  perform(event.submitter, async () => {
+    const email = el("email").value.trim();
+    const password = el("password").value;
+    let result;
+    if (action === "signup") {
+      if (password.length < 10) throw new Error("Choose a password with at least 10 characters.");
+      result = await db.auth.signUp({email, password, options: {emailRedirectTo: location.href.split(/[?#]/)[0]}});
+    } else {
+      result = await db.auth.signInWithPassword({email, password});
+    }
+    if (result.error) throw result.error;
+    el("accountForm").reset();
+    if (!result.data.session) message("Check your inbox for the confirmation link, then sign in.");
+  });
+});
+el("resetPassword").addEventListener("click", event => {
+  if (!el("email").reportValidity()) return;
+  perform(event.currentTarget, async () => {
+    const {error} = await db.auth.resetPasswordForEmail(el("email").value.trim(),
+      {redirectTo: location.href.split(/[?#]/)[0]});
+    if (error) throw error;
+    message("If the email has an account, check its inbox for a reset link.");
+  });
+});
+el("villageForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const action = event.submitter.value;
+  perform(event.submitter, async () => {
+    const name = el("villageName").value.trim();
+    const code = el("inviteCode").value.trim();
+    if (action === "create" && !name) throw new Error("Enter a village name.");
+    if (action === "join" && !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(code)) {
+      throw new Error("Enter the full invitation code.");
+    }
+    const id = await rpc(action, {name, code, displayName: el("displayName").value.trim()});
+    el("villageForm").reset();
+    await loadAccount(id);
+  });
+});
+el("inviteForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const village = villageId;
+  perform(event.submitter, async () => {
+    const roles={admin:owner&&el("inviteAdmin").checked,guardian:el("inviteGuardian").checked,helper:el("inviteHelper").checked};
+    if(roles.guardian&&!confirm("Confirm this invitee is an approved parent or legal guardian.")) return;
+    const code=await rpc("invite",{village,email:el("inviteEmail").value,...roles});
+    if (village === villageId && signedIn) {
+      el("inviteResult").textContent = "Share this code privately with your guest. It expires in 7 days. " + code;
+    }
+  });
+});
+el("childForm").addEventListener("submit",event=>{
+  event.preventDefault(); const village=villageId;
+  perform(event.submitter,async()=>{await rpc("add_child",{village,name:el("childName").value,attested:el("childAttestation").checked});if(village===villageId&&signedIn){el("childForm").reset();await refreshVillage();}});
+});
+document.addEventListener("submit",event=>{
+  const form=event.target;if(!form.matches(".member-role-form,.share-child-form"))return;
+  event.preventDefault();const village=villageId;
+  perform(event.submitter,async()=>{
+    if(form.matches(".member-role-form")){
+      if(!confirm("Save these permissions? Only authorize legal guardians for guardian access."))return;
+      await rpc("set_roles",{village,member:form.dataset.member,admin:form.elements.admin.checked,guardian:form.elements.guardian.checked,helper:form.elements.helper.checked});
+    }else{
+      if(!confirm("Confirm this person is authorized to represent this child."))return;
+      await rpc("share_child",{village,childId:form.dataset.child,member:form.elements.member.value});
+    }
+    if(village===villageId&&signedIn)await refreshVillage();
+  });
+});
+document.addEventListener("click",event=>{
+  const btn=event.target.closest("button[data-unshare-child]");if(!btn||!confirm("Remove this guardian's access to the child?"))return;
+  const village=villageId;
+  perform(btn,async()=>{await rpc("unshare_child",{village,childId:btn.dataset.unshareChild,member:btn.dataset.member});if(village===villageId&&signedIn)await refreshVillage();});
+});
+el("villagePicker").addEventListener("change", event => refreshVillage(event.target.value, true));
+el("savedLocation").addEventListener("change", event => {
+  if (event.target.value) el("location").value = event.target.value;
+});
+
+function show(id) {
+  if (!signedIn || recovery) id = "account";
+  else if (!villageId && id !== "about") id = "villageSetup";
+  else if((["parent","request"].includes(id)&&!permissions.guardian)||(id==="helper"&&!permissions.helper))id="home";
+  document.querySelectorAll(".screen").forEach(s =>
+    s.classList.remove("active")
+  );
+  document.getElementById(id).classList.add("active");
+  if(id === "request") {
+    const field = document.getElementById("requestDate");
+    field.min = localDate();
+    if(!field.value || field.value < field.min) field.value = field.min;
+    updateRequestDateLabel();
+  }
+  render();
+  window.scrollTo(0,0);
+}
+
+function localDate() {
+  const d = new Date();
+  return d.getFullYear() + "-" +
+    String(d.getMonth()+1).padStart(2,"0") + "-" +
+    String(d.getDate()).padStart(2,"0");
+}
+
+document.getElementById("requestDate").value = localDate();
+document.getElementById("requestDate").min = localDate();
+
+function formatDate(value) {
+  return new Date(value+"T12:00:00")
+    .toLocaleDateString("en-US", {
+      weekday:"short", month:"short",
+      day:"numeric", year:"numeric"
+    });
+}
+
+function formatTime(value) {
+  const [h,m] = value.split(":").map(Number);
+  return (h%12 || 12) + ":" +
+    String(m).padStart(2,"0") +
+    (h>=12 ? " PM" : " AM");
+}
+
+function readTime(prefix) {
+  const hour = Number(document.getElementById(prefix+"Hour").value);
+  const minute = document.getElementById(prefix+"Minute").value;
+  const pm = document.getElementById(prefix+"Period").value === "PM";
+  return String(hour%12 + (pm ? 12 : 0)).padStart(2,"0") + ":" + minute;
+}
+function minutes(value) {
+  const [h,m] = value.split(":").map(Number);
+  return h*60+m;
+}
+function updateDuration() {
+  const diff = minutes(readTime("end"))-minutes(readTime("start"));
+  document.getElementById("duration").textContent = diff > 0
+    ? `Duration: ${Math.floor(diff/60)} hr ${diff%60} min`
+    : "End time must be after start time on the same day.";
+}
+for (const prefix of ["start","end"]) {
+  const hour = document.getElementById(prefix+"Hour");
+  const minute = document.getElementById(prefix+"Minute");
+  for(let i=1;i<=12;i++) {
+    const opt = new Option(String(i),String(i));
+    opt.defaultSelected = i === (prefix === "start" ? 3 : 5);
+    hour.add(opt);
+  }
+  for(let i=0;i<60;i++) {
+    const v=String(i).padStart(2,"0");
+    minute.add(new Option(v,v));
+  }
+  for(const suffix of ["Hour","Minute","Period"]) {
+    document.getElementById(prefix+suffix).addEventListener("change",updateDuration);
+  }
+}
+updateDuration();
+
+document.getElementById("requestForm")
+.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const date = document.getElementById("requestDate").value;
+  const start = readTime("start");
+  const end = readTime("end");
+
+  if(!date || date < localDate() || minutes(end) <= minutes(start)) {
+    alert("Choose a valid date and an end time after the start time.");
+    return;
+  }
+
+  const village = villageId;
+  perform(e.submitter, async () => {
+    await rpc("request", {
+      village, date, start, end, type: el("requestType").value,
+      childId: el("child").value, location: el("location").value,
+      notes: el("requestNotes").value, saveLocation: el("saveLocation").checked
+    });
+    if (village !== villageId || !signedIn) return;
+    this.reset();
+    updateDuration();
+    el("requestDate").value = localDate();
+    await refreshVillage();
+    if (village === villageId && signedIn) show("parent");
+  });
+});
+
+function changeRequest(action, id, details = {}, button = null) {
+  const village = villageId;
+  perform(button, async () => {
+    await rpc(action, {village, id, ...details});
+    if (village === villageId) await refreshVillage();
+  });
+}
+
+function requestCard(r,mode) {
+  let actions="";
+  const button = (action, label, style = "") =>
+    `<button class="btn ${style}" data-action="${action}" data-request="${r.id}">${label}</button>`;
+
+  if (mode === "parent" && permissions.guardian && ["Pending", "Accepted"].includes(r.status)) {
+    actions += button("edit", "Edit Location or Notes", "secondary");
+    actions += button("cancel", "Cancel Request", "danger");
+  }
+  if (mode === "helper" && permissions.helper && !r.mine && r.status === "Pending") {
+    actions += r.declined ? "<p>You declined this request.</p>" :
+      button("accept", "Accept") + button("decline", "Decline", "secondary");
+  }
+  if (mode === "helper" && permissions.helper && r.status === "Accepted" && r.assigned) {
+    actions += button("complete", "Mark Completed");
+  }
+
+  return `<div class="card">
+    <span class="status ${r.status.toLowerCase()}">
+      ${r.status}
+    </span>
+    <h3>${escapeText(r.type)}</h3>
+    ${r.child ? `<div>👤 ${escapeText(r.child)}</div>` : ""}
+    <div>📅 ${formatDate(r.date)}</div>
+    <div>🕒 ${formatTime(r.start)} – ${formatTime(r.end)}</div>
+    ${r.location ? `<div>📍 ${escapeText(r.location)}</div>` : ""}
+    ${r.location && (r.assigned || r.mine) ? `<p><a href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(r.location)}" target="_blank" rel="noopener noreferrer">Get Directions</a></p>` : ""}
+    ${r.helper ? `<div>🤝 ${escapeText(r.helper)}</div>` : ""}
+    ${r.notes ? `<div class="notes"><strong>A note from the parents</strong><br>${escapeText(r.notes)}</div>` : ""}
+    ${actions}
+  </div>`;
+}
+
+function renderList(id,list,mode) {
+  document.getElementById(id).innerHTML =
+    list.length
+    ? list.map(r=>requestCard(r,mode)).join("")
+    : '<div class="empty">No requests yet.</div>';
+}
+
+function render() {
+  document.getElementById("memberCount").textContent =
+    members.length;
+
+  document.getElementById("pendingCount").textContent =
+    requests.filter(r=>r.status==="Pending").length;
+
+  document.getElementById("acceptedCount").textContent =
+    requests.filter(r=>r.status==="Accepted").length;
+
+  el("parentTile").hidden=!permissions.guardian;el("requestTile").hidden=!permissions.guardian;el("helperTile").hidden=!permissions.helper;
+  el("inviteForm").hidden=!permissions.admin;el("inviteAdminLabel").hidden=!owner;el("childManagement").hidden=!permissions.guardian;
+  const checked=v=>v?"checked":"";
+  el("members").innerHTML=members.map(m=>{
+    const labels=[m.admin?"Administrator":"",m.guardian?"Parent / Guardian":"",m.helper?"Trusted Helper":""].filter(Boolean).join(" · ")||"No active permissions";
+    const canEdit=permissions.admin&&(owner||(!m.admin&&m.id!==sessionUserId));
+    return `<div class="card"><h3>${escapeText(m.name)}</h3><span class="status">${escapeText(labels)}</span>
+    ${canEdit?`<details><summary>Manage permissions</summary><form class="member-role-form role-form" data-member="${escapeText(m.id)}">
+    <label><input class="role-check" type="checkbox" name="admin" ${checked(m.admin)} ${(!owner||m.isOwner)?"disabled":""}> Administrator</label>
+    <label><input class="role-check" type="checkbox" name="guardian" ${checked(m.guardian)}> Parent / Legal Guardian</label>
+    <label><input class="role-check" type="checkbox" name="helper" ${checked(m.helper)}> Trusted Helper</label><button class="btn">Save Permissions</button></form></details>`:""}</div>`;
+  }).join("");
+  el("childProfiles").innerHTML=children.map(c=>{
+    const shared=members.filter(m=>c.sharedWith.includes(m.id));const available=members.filter(m=>m.guardian&&m.id!==sessionUserId&&!c.sharedWith.includes(m.id));
+    return `<div class="card"><h3>${escapeText(c.name)}</h3>${c.canShare?shared.map(m=>`<p>${escapeText(m.name)} <button type="button" class="btn secondary" data-unshare-child="${escapeText(c.id)}" data-member="${escapeText(m.id)}">Remove Access</button></p>`).join("")+(available.length?`<form class="share-child-form" data-child="${escapeText(c.id)}"><label>Authorize another legal guardian</label><select name="member" required><option value="">Select guardian</option>${available.map(m=>`<option value="${escapeText(m.id)}">${escapeText(m.name)}</option>`).join("")}</select><button class="btn">Share Child Access</button></form>`:""):"<p>Shared with you by the profile creator.</p>"}</div>`;
+  }).join("");
+
+  renderList("parentRequests", requests.filter(r => r.mine), "parent");
+  renderList("helperRequests", requests.filter(r => !r.mine && (r.status === "Pending" || r.assigned)), "helper");
+
+  renderCalendar();
+}
+
+function escapeText(value) {
+  return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+document.addEventListener("click", event => {
+  const button = event.target.closest("button[data-request]");
+  if (!button) return;
+  const {request: id, action} = button.dataset;
+  const r = requests.find(item => item.id === id);
+  if (!r) return;
+  if (action === "cancel" && !confirm("Cancel this request?")) return;
+  if (action === "complete" && !confirm("Mark this assignment completed?")) return;
+  if (action === "edit") {
+    const location = prompt("Pickup or care location", r.location);
+    if (location === null) return;
+    if (!location.trim() || location.length > 250) return message("Enter a location of up to 250 characters.");
+    const notes = prompt("Optional notes", r.notes || "");
+    if (notes === null) return;
+    if (notes.length > 1000) return message("Use 1,000 characters or fewer for notes.");
+    changeRequest(action, id, {location, notes}, button);
+    return;
+  }
+  changeRequest(action, id, {}, button);
+});
+let calendarDate=localDate();
+let calendarRole='parent';
+function openCalendar(role){calendarRole=role;show('calendar');}
+function fullDate(key){
+  const d=dateObject(key), today=dateObject(localDate()), tomorrow=new Date(today), yesterday=new Date(today);
+  tomorrow.setDate(today.getDate()+1);yesterday.setDate(today.getDate()-1);
+  const prefix=key===localDate()?'Today — ':key===dateKey(tomorrow)?'Tomorrow — ':key===dateKey(yesterday)?'Yesterday — ':'';
+  return prefix+d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+}
+function updateRequestDateLabel(){const f=document.getElementById('requestDate');document.getElementById('requestDateLabel').textContent=f.value?fullDate(f.value):'Choose a date';}
+function setRequestDate(key){document.getElementById('requestDate').value=key<localDate()?localDate():key;updateRequestDateLabel();}
+function stepRequestDate(n){const d=dateObject(document.getElementById('requestDate').value||localDate());d.setDate(d.getDate()+n);setRequestDate(dateKey(d));}
+document.getElementById('requestDate').addEventListener('change',updateRequestDateLabel);updateRequestDateLabel();
+function dateKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function dateObject(key){return new Date(key+'T12:00:00');}
+function moveCalendar(n){
+  const d=dateObject(calendarDate), view=document.getElementById('calendarView').value;
+  if(view==='month'){d.setDate(1);d.setMonth(d.getMonth()+n);}
+  else d.setDate(d.getDate()+n*(view==='week'?7:1));
+  calendarDate=dateKey(d);renderCalendar();
+}
+function selectCalendarDate(key){calendarDate=key;renderCalendar();}
+function renderCalendar(){
+  const view=document.getElementById('calendarView').value;
+  const mine=document.getElementById('calendarScope').value==='mine';
+  document.getElementById('calendar').classList.toggle('mine',mine);
+  document.getElementById('scopeTitle').textContent=mine?'👤 My Schedule':'🏡 Village Schedule';
+  document.getElementById('selectedDateLabel').textContent=fullDate(calendarDate);
+  document.getElementById('returnToday').hidden=calendarDate===localDate();
+  const period={month:'Month',week:'Week',day:'Day'}[view];
+  document.getElementById('prevPeriod').textContent='Previous '+period;
+  document.getElementById('nextPeriod').textContent='Next '+period;
+  const list=requests.filter(r=>!mine||(calendarRole==='parent'?r.mine:r.assigned)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+  el("calendarRole").textContent = mine && calendarRole === "helper" ? "My assignments" : "";
+  const d=dateObject(calendarDate), first=new Date(d), days=[];
+  if(view==='month'){first.setDate(1);for(let i=0;i<first.getDay();i++)days.push(null);for(let i=1;i<=new Date(d.getFullYear(),d.getMonth()+1,0).getDate();i++)days.push(new Date(d.getFullYear(),d.getMonth(),i,12));}
+  if(view==='week'){first.setDate(first.getDate()-first.getDay());for(let i=0;i<7;i++){const x=new Date(first);x.setDate(x.getDate()+i);days.push(x);}}
+  document.getElementById('calendarHeading').textContent=view==='month'?d.toLocaleDateString('en-US',{month:'long',year:'numeric'}):view==='week'?formatDate(dateKey(first))+' – '+formatDate(dateKey(days[6])):formatDate(calendarDate);
+  const grid=document.getElementById('calendarGrid');
+  grid.innerHTML=view==='day'?'':['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="cal-weekday">${x}</div>`).join('')+days.map(x=>{if(!x)return '<div></div>';const key=dateKey(x), items=list.filter(r=>r.date===key);return `<button class="cal-day" aria-pressed="${key===calendarDate}" aria-label="${formatDate(key)}: ${items.length} requests ${items.map(r=>r.status).join(', ')}" onclick="selectCalendarDate('${key}')">${x.getDate()}<span class="cal-dots">${items.map(r=>`<span class="dot ${r.status.toLowerCase()}" title="${r.status}"></span>`).join('')}</span></button>`;}).join('');
+  document.getElementById('calendarDetailsHeading').textContent=view==='week'?'Week of '+formatDate(dateKey(first))+' to '+formatDate(dateKey(days[6])):formatDate(calendarDate);
+  const visible=view==='week'?list.filter(r=>r.date>=dateKey(first)&&r.date<=dateKey(days[6])):list.filter(r=>r.date===calendarDate);
+  renderList('calendarList',visible,'calendar');
+}
+render();
+// Refresh shared requests on return to the app without exposing stale data
+// across sign-in changes. The server continues to enforce membership.
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && signedIn && !recovery && villageId) refreshVillage();
+});
+if (db) {
+  db.auth.onAuthStateChange((event, session) => {
+    setTimeout(() => {
+      if (event === "PASSWORD_RECOVERY") {
+        recovery = true;
+        syncSession(session);
+        show("account");
+        const password = prompt("Enter a new password with at least 10 characters.");
+        if (!password || password.length < 10) {
+          signOut();
+          return;
+        }
+        perform(null, async () => {
+          const {error} = await db.auth.updateUser({password});
+          if (error) {
+            await signOut();
+            throw error;
+          }
+          recovery = false;
+          await loadAccount();
+        });
+      } else if (event === "INITIAL_SESSION" || event === "SIGNED_IN" || event === "SIGNED_OUT") {
+        syncSession(session);
+      }
+    }, 0);
+  });
+} else {
+  message("Sign-in is temporarily unavailable. Reload to try again.");
+  for (const button of el("accountForm").querySelectorAll("button")) button.disabled = true;
+}
+</script>
+
+</body>
+</html>
+

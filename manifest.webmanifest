@@ -1,0 +1,16 @@
+{
+  "name": "VILLAGE 623",
+  "short_name": "Village 623",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4eb",
+  "theme_color": "#183f35",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "1254x1254",
+      "type": "image/png"
+    }
+  ]
+}
